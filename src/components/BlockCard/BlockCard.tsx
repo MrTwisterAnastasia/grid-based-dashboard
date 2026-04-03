@@ -1,25 +1,28 @@
-import { Suspense } from 'react';
-import { Block } from '../../types';
-import { useDashboardDispatch } from '../../context/DashboardContext';
-import { WIDGET_REGISTRY } from '../widgets/widgetRegistry';
-import { BlockCardActions } from './BlockCardActions';
-import './BlockCard.css';
+import { Suspense } from "react";
+import { Block } from "../../types";
+import { useDashboardDispatch } from "../../context/DashboardContext";
+import { WIDGET_REGISTRY } from "../widgets/widgetRegistry";
+import { BlockCardActions } from "./BlockCardActions";
+import "./BlockCard.css";
 
 interface BlockCardProps {
   block: Block;
+  isDragOverlay?: boolean;
 }
 
-export function BlockCard({ block }: BlockCardProps) {
+export function BlockCard({ block, isDragOverlay }: BlockCardProps) {
   const { deleteBlock } = useDashboardDispatch();
   const widget = WIDGET_REGISTRY[block.type];
   const WidgetComponent = widget.component;
 
   return (
     <article className="block-card">
-      <BlockCardActions
-        blockTitle={block.title}
-        onDelete={() => deleteBlock(block.id)}
-      />
+      {!isDragOverlay && (
+        <BlockCardActions
+          blockTitle={block.title}
+          onDelete={() => deleteBlock(block.id)}
+        />
+      )}
       <header className="block-card__header">
         <span
           className="label-xs"

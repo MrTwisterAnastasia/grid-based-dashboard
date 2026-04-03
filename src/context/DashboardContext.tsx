@@ -1,8 +1,5 @@
-import { createContext, useContext, useState } from "react";
-import { ReactNode } from "react";
-import { Block, BlockType, BlocksMap, GridPosition } from "../types";
-import { BLOCK_TYPE } from "../types";
-import { WIDGET_REGISTRY } from "../components/widgets/widgetRegistry";
+import { createContext, useContext, useState, ReactNode } from "react";
+import { Block, BlockType, BlocksMap, GridPosition, BLOCK_TYPE, DEFAULT_TITLES } from "../types";
 import {
   generateLineChartData,
   generateBarChartData,
@@ -16,10 +13,11 @@ interface DashboardState {
 
 const DashboardStateContext = createContext<DashboardState | null>(null);
 
-// ─── Dispatch context (stable references, never changes) ───────────────────
+// ─── Dispatch context (stabilised by React Compiler) ──────────────────────
 interface DashboardDispatch {
   addBlock: (type: BlockType) => void;
   deleteBlock: (id: string) => void;
+  moveBlock: (fromPosition: GridPosition, toPosition: GridPosition) => void;
 }
 
 const DashboardDispatchContext = createContext<DashboardDispatch | null>(null);
@@ -40,8 +38,7 @@ export function useDashboardDispatch(): DashboardDispatch {
   return ctx;
 }
 
-/** Convenience hook when you need both state and dispatch */
-export function useDashboard() {
+export function useDashboard(): DashboardState & DashboardDispatch {
   return { ...useDashboardState(), ...useDashboardDispatch() };
 }
 
@@ -53,11 +50,9 @@ function findFirstAvailablePosition(
   return pos;
 }
 
-let nextId = 1;
-
 function createBlock(type: BlockType, position: GridPosition): Block {
-  const id = `block-${nextId++}`;
-  const title = WIDGET_REGISTRY[type].defaultTitle;
+  const id = crypto.randomUUID();
+  const title = DEFAULT_TITLES[type];
 
   switch (type) {
     case BLOCK_TYPE.LineChart:
@@ -100,9 +95,21 @@ export function DashboardProvider({ children }: { children: ReactNode }) {
     });
   }
 
+  function moveBlock(fromPosition: GridPosition, toPosition: GridPosition) {
+    setBlocks((prev) => {
+      const block = prev.get(fromPosition);
+      if (!block || prev.has(toPosition)) return prev;
+
+      const nextBlocks = new Map(prev);
+      nextBlocks.delete(fromPosition);
+      nextBlocks.set(toPosition, { ...block, position: toPosition });
+      return nextBlocks;
+    });
+  }
+
   return (
     <DashboardStateContext.Provider value={{ blocks }}>
-      <DashboardDispatchContext.Provider value={{ addBlock, deleteBlock }}>
+      <DashboardDispatchContext.Provider value={{ addBlock, deleteBlock, moveBlock }}>
         {children}
       </DashboardDispatchContext.Provider>
     </DashboardStateContext.Provider>
