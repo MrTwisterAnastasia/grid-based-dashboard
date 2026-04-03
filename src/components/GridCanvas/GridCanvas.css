@@ -1,0 +1,14 @@
+.grid-canvas {
+  display: grid;
+  grid-template-columns: var(--cell-size);
+  justify-content: center;
+  gap: var(--grid-gap);
+  padding: var(--grid-gap) var(--page-padding-inline) var(--page-padding-bottom);
+  width: 100%;
+}
+
+@media (min-width: 768px) {
+  .grid-canvas {
+    grid-template-columns: repeat(var(--grid-cols), var(--cell-size));
+  }
+}

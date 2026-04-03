@@ -1,28 +1,30 @@
-import type { BlockType, WidgetRegistryEntry } from '../../types';
-import { BLOCK_TYPE } from '../../types';
-import { LineChartWidget } from './LineChartWidget';
-import { BarChartWidget } from './BarChartWidget';
+import { lazy } from 'react';
+import { BlockType, WidgetRegistryEntry, BLOCK_TYPE } from '../../types';
 import { TextWidget } from './TextWidget';
+
+const LineChartWidget = lazy(() =>
+  import('./LineChartWidget').then(m => ({ default: m.LineChartWidget }))
+);
+const BarChartWidget = lazy(() =>
+  import('./BarChartWidget').then(m => ({ default: m.BarChartWidget }))
+);
 
 export const WIDGET_REGISTRY: Record<BlockType, WidgetRegistryEntry> = {
   [BLOCK_TYPE.LineChart]: {
-    badgeLabel: 'LINE CHART',
+    badgeLabel: 'Line Chart',
     badgeColorVar: '--color-badge-line-chart',
-    badgeBgVar: '--color-brand-tint',
     defaultTitle: 'Mentions',
     component: LineChartWidget,
   },
   [BLOCK_TYPE.BarChart]: {
-    badgeLabel: 'BAR CHART',
+    badgeLabel: 'Bar Chart',
     badgeColorVar: '--color-badge-bar-chart',
-    badgeBgVar: '--color-badge-bar-chart-bg',
     defaultTitle: 'Sentiment',
     component: BarChartWidget,
   },
   [BLOCK_TYPE.Text]: {
-    badgeLabel: 'TEXT',
+    badgeLabel: 'Text',
     badgeColorVar: '--color-badge-text',
-    badgeBgVar: '--color-bg-subtle',
     defaultTitle: 'Analysis Notes',
     component: TextWidget,
   },

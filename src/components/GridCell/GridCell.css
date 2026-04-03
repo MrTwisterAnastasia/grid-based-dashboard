@@ -1,0 +1,9 @@
+.grid-cell {
+  aspect-ratio: 1;
+}
+
+.grid-cell--empty {
+  background: var(--color-bg-empty);
+  border: 1px dashed var(--color-border-empty);
+  border-radius: var(--radius-md);
+}

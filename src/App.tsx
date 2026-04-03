@@ -1,5 +1,12 @@
+import { DashboardProvider } from './context/DashboardContext';
+import { DashboardLayout } from './components/DashboardLayout/DashboardLayout';
+
 function App() {
-  return <div id="dashboard-root" />
+  return (
+    <DashboardProvider>
+      <DashboardLayout />
+    </DashboardProvider>
+  );
 }
 
-export default App
+export default App;

@@ -18,15 +18,8 @@ export interface DataPoint {
 
 // ─── Position Encoding ───────────────────────────────────────────────────────
 export type GridPosition = number;
+export type BlocksMap = Map<GridPosition, Block>;
 export const GRID_COLS = 3;
-
-export const encodePosition = (row: number, col: number): GridPosition =>
-  row * GRID_COLS + col;
-
-export const decodePosition = (pos: GridPosition): { row: number; col: number } => ({
-  row: Math.floor(pos / GRID_COLS),
-  col: pos % GRID_COLS,
-});
 
 // ─── Block (Discriminated Union) ─────────────────────────────────────────────
 interface BaseBlock {
@@ -35,17 +28,17 @@ interface BaseBlock {
   title: string;
 }
 
-export interface LineChartBlock extends BaseBlock {
+interface LineChartBlock extends BaseBlock {
   readonly type: 'line-chart';
   data: DataPoint[];
 }
 
-export interface BarChartBlock extends BaseBlock {
+interface BarChartBlock extends BaseBlock {
   readonly type: 'bar-chart';
   data: DataPoint[];
 }
 
-export interface TextBlock extends BaseBlock {
+interface TextBlock extends BaseBlock {
   readonly type: 'text';
   content: string;
 }
@@ -56,7 +49,6 @@ export type Block = LineChartBlock | BarChartBlock | TextBlock;
 export interface WidgetRegistryEntry {
   readonly badgeLabel: string;
   readonly badgeColorVar: string;
-  readonly badgeBgVar: string;
   readonly defaultTitle: string;
   readonly component: React.ComponentType<{ block: Block }>;
 }

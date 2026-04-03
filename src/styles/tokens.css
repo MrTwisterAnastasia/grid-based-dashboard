@@ -1,15 +1,18 @@
 :root {
   /* --- Colors: Primitives --- */
+  --color-white:       #FFFFFF;
   --color-neutral-mid: #ABADAE;
   --color-error:       #B31B25;
 
   /* --- Colors: Surface --- */
   --color-bg-page:    #F5F6F7;
-  --color-bg-card:    #FFFFFF;
+  --color-bg-card:    var(--color-white);
   --color-bg-subtle:  #DADDDF;
+  --color-bg-empty:   #E9ECF0;
 
   /* --- Colors: Border --- */
   --color-border:       #E6E8EA;
+  --color-border-empty: #D1DDF7;
   --color-border-chart: var(--color-neutral-mid);
   --color-border-error: var(--color-error);
 
@@ -74,6 +77,10 @@
   --space-8: 40px;
   --space-9: 48px;
 
+  /* --- Shadows --- */
+  --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.08);
+  --shadow-lg: 0 4px 16px rgba(0, 0, 0, 0.1);
+
   /* --- Border Radius --- */
   --radius-xs: 2px;
   --radius-sm: 4px;
@@ -83,13 +90,32 @@
 
   /* --- Sizing --- */
   --icon-btn-size: 32px;
-  --card-size:     300px;
+  --icon-lg-size:  64px;
+  --cell-min:      200px;
+  --cell-max:      400px;
+  --cell-size:     clamp(var(--cell-min), 25vw, var(--cell-max));
+  --card-size:     var(--cell-size);
 
   /* --- Layout --- */
-  --grid-cols:      3;
-  --grid-gap:       var(--space-7);
-  --page-padding-x: var(--space-9);
-  --page-padding-b: var(--space-8);
+  --grid-cols:      1;
+  --grid-gap:       var(--space-5);
+  --page-padding-inline: var(--space-5);
+  --page-padding-bottom: var(--space-8);
   --header-height:  76px;
   --card-padding:   var(--space-6);
+}
+
+@media (min-width: 768px) {
+  :root {
+    --grid-cols: 3;
+    --grid-gap: var(--space-6);
+    --page-padding-inline: var(--space-7);
+  }
+}
+
+@media (min-width: 1024px) {
+  :root {
+    --grid-gap: var(--space-7);
+    --page-padding-inline: var(--space-9);
+  }
 }
