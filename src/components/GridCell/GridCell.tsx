@@ -1,6 +1,5 @@
 import { useDroppable, useDraggable } from "@dnd-kit/core";
 import { Block, CellState } from "../../types";
-import { DropState, getCellState } from "../../util/gridCells";
 import { BlockCard } from "../BlockCard/BlockCard";
 import { CheckIcon } from "../icons/CheckIcon";
 import { BanIcon } from "../icons/BanIcon";
@@ -9,16 +8,10 @@ import "./GridCell.css";
 interface GridCellProps {
   position: number;
   block: Block | undefined;
-  isDragging: boolean;
-  dropState: DropState;
+  cellState: CellState;
 }
 
-export function GridCell({
-  position,
-  block,
-  isDragging,
-  dropState,
-}: GridCellProps) {
+export function GridCell({ position, block, cellState }: GridCellProps) {
   const { setNodeRef: setDropRef } = useDroppable({ id: position });
   const {
     attributes,
@@ -33,8 +26,6 @@ export function GridCell({
     setDropRef(node);
     setDragRef(node);
   };
-
-  const cellState = getCellState(block, dropState, isDragging);
 
   return (
     <div

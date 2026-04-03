@@ -1,7 +1,5 @@
-import { useState } from 'react';
-import { ReactNode } from 'react';
-import { BlockType } from '../../types';
-import { ALL_BLOCK_TYPES } from '../../types';
+import { useState, ReactNode } from 'react';
+import { BlockType, ALL_BLOCK_TYPES } from '../../types';
 import { WIDGET_REGISTRY } from '../widgets/widgetRegistry';
 import { ChevronIcon } from '../icons/ChevronIcon';
 import './AddCardButton.css';
@@ -32,7 +30,7 @@ export function AddCardButton({ onAdd, icon, label = 'Add Card' }: AddCardButton
         className="add-card__trigger"
         onClick={() => setOpen((prev) => !prev)}
         aria-expanded={open}
-        aria-haspopup="listbox"
+        aria-haspopup="menu"
       >
         {icon}
         <span>{label}</span>
@@ -40,11 +38,12 @@ export function AddCardButton({ onAdd, icon, label = 'Add Card' }: AddCardButton
       </button>
 
       {open && (
-        <ul className="add-card__menu" role="listbox">
+        <ul className="add-card__menu" role="menu">
           {ALL_BLOCK_TYPES.map((type) => (
-            <li key={type} role="option" tabIndex={0}>
+            <li key={type} role="none">
               <button
                 className="add-card__option"
+                role="menuitem"
                 onClick={() => handleSelect(type)}
               >
                 Add {WIDGET_REGISTRY[type].badgeLabel}

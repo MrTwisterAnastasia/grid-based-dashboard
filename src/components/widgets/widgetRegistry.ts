@@ -17,7 +17,7 @@ const BarChartWidget = lazy(() =>
 export const WIDGET_REGISTRY: Record<BlockType, WidgetRegistryEntry> = {
   [BLOCK_TYPE.LineChart]: {
     badgeLabel: "Line Chart",
-    badgeColorVar: "--color-badge-line-chart",
+    badgeColorVar: "--color-brand",
     defaultTitle: DEFAULT_TITLES[BLOCK_TYPE.LineChart],
     component: LineChartWidget,
   },
@@ -29,7 +29,7 @@ export const WIDGET_REGISTRY: Record<BlockType, WidgetRegistryEntry> = {
   },
   [BLOCK_TYPE.Text]: {
     badgeLabel: "Text",
-    badgeColorVar: "--color-badge-text",
+    badgeColorVar: "--color-text-secondar",
     defaultTitle: DEFAULT_TITLES[BLOCK_TYPE.Text],
     component: TextWidget,
   },

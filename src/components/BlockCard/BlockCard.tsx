@@ -25,12 +25,12 @@ export function BlockCard({ block, isDragOverlay }: BlockCardProps) {
       )}
       <header className="block-card__header">
         <span
-          className="label-xs"
+          className="block-card__badge"
           style={{ color: `var(${widget.badgeColorVar})` }}
         >
           {widget.badgeLabel}
         </span>
-        <h2 className="title-lg block-card__title">{block.title}</h2>
+        <h2 className="block-card__title">{block.title}</h2>
       </header>
       <div className="block-card__content">
         <Suspense fallback={<div className="block-card__loading" />}>

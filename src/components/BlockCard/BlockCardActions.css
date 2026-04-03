@@ -1,14 +1,21 @@
 .block-card-actions {
   position: absolute;
-  top: var(--space-4);
-  right: var(--space-4);
+  top: var(--space-m);
+  right: var(--space-m);
   z-index: 2;
   display: flex;
-  gap: var(--space-1);
+  gap: var(--space-s);
 }
 
 .block-card-actions__btn {
   display: none;
+  width: var(--icon-s-size);
+  height: var(--icon-s-size);
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--color-border);
+  background: var(--color-bg-card);
+  cursor: pointer;
+  transition: border-color var(--transition-fast), color var(--transition-fast);
 }
 
 .block-card:hover .block-card-actions__btn {

@@ -1,7 +1,7 @@
 import { DndContext, DragOverlay } from "@dnd-kit/core";
 import { useDashboard } from "../../context/DashboardContext";
 import { useDragState } from "../../hooks/useDragState";
-import { getCellCount, getDropState } from "../../util/gridCells";
+import { getCellCount, getCellState } from "../../util/gridCells";
 import { GridCell } from "../GridCell/GridCell";
 import { BlockCard } from "../BlockCard/BlockCard";
 import "./GridCanvas.css";
@@ -38,8 +38,7 @@ export function GridCanvas() {
               key={i}
               position={i}
               block={block}
-              isDragging={draggedPositionId === i}
-              dropState={getDropState(block, i, hoveredPositionId, draggedPositionId)}
+              cellState={getCellState(block, i, draggedPositionId, hoveredPositionId)}
             />
           );
         })}

@@ -3,3 +3,10 @@
   display: flex;
   align-items: center;
 }
+
+.text-widget__body {
+  font-family: var(--font-family-body);
+  font-size: var(--text-md);
+  line-height: var(--leading-base);
+  color: var(--color-text-secondary);
+}

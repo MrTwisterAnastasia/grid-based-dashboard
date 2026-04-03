@@ -17,7 +17,8 @@ export function ChevronIcon({ direction = 'down' }: ChevronIconProps) {
       viewBox="0 0 16 16"
       fill="none"
       aria-hidden="true"
-      style={{ transform: `rotate(${ROTATION[direction]}deg)`, transition: 'transform 0.2s ease' }}
+      focusable="false"
+      style={{ transform: `rotate(${ROTATION[direction]}deg)`, transition: 'transform var(--transition-fast)' }}
     >
       <path
         d="M4 6L8 10L12 6"

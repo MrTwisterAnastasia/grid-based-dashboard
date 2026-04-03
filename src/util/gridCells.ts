@@ -9,26 +9,13 @@ export function getCellCount(blocks: BlocksMap): number {
   return Math.max(occupiedCells, DEFAULT_ROWS * GRID_COLS);
 }
 
-export type DropState = "allowed" | "error" | "none";
-
-export function getDropState(
-  block: Block | undefined,
-  position: number,
-  hoveredPositionId: number | null,
-  draggedPositionId: number | null,
-): DropState {
-  if (hoveredPositionId !== position) return "none";
-  const isOccupied = !!block && position !== draggedPositionId;
-  return isOccupied ? "error" : "allowed";
-}
-
 export function getCellState(
   block: Block | undefined,
-  dropState: DropState,
-  isDragging: boolean,
+  position: number,
+  draggedPositionId: number | null,
+  hoveredPositionId: number | null,
 ): CellState {
-  if (isDragging) return "dragging";
-  if (dropState === "allowed") return "drop-allowed";
-  if (dropState === "error") return "drop-error";
+  if (position === draggedPositionId) return "dragging";
+  if (position === hoveredPositionId) return block ? "drop-error" : "drop-allowed";
   return block ? "occupied" : "empty";
 }

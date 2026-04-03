@@ -11,7 +11,7 @@ export function BlockCardActions({ blockTitle, onDelete }: BlockCardActionsProps
     <div className="block-card-actions">
       <button
         type="button"
-        className="icon-btn block-card-actions__btn block-card-actions__btn--delete"
+        className="flex-center block-card-actions__btn block-card-actions__btn--delete"
         aria-label={`Delete ${blockTitle}`}
         onClick={onDelete}
       >
