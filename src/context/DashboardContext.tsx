@@ -1,10 +1,11 @@
-import { createContext, useContext, useState, ReactNode } from "react";
+import { createContext, useContext, useState, useEffect, ReactNode } from "react";
 import { Block, BlockType, BlocksMap, GridPosition, BLOCK_TYPE, DEFAULT_TITLES } from "../types";
 import {
   generateLineChartData,
   generateBarChartData,
   generateTextContent,
 } from "../data/mockData";
+import { saveToStorage, loadFromStorage } from "../utils/storage";
 
 // ─── State context (changes when blocks change) ────────────────────────────
 interface DashboardState {
@@ -18,6 +19,7 @@ interface DashboardDispatch {
   addBlock: (type: BlockType) => void;
   deleteBlock: (id: string) => void;
   moveBlock: (fromPosition: GridPosition, toPosition: GridPosition) => void;
+  resetDashboard: () => void;
 }
 
 const DashboardDispatchContext = createContext<DashboardDispatch | null>(null);
@@ -66,8 +68,12 @@ function createBlock(type: BlockType, position: GridPosition): Block {
 
 export function DashboardProvider({ children }: { children: ReactNode }) {
   const [blocks, setBlocks] = useState<BlocksMap>(
-    () => new Map(),
+    () => loadFromStorage() ?? new Map(),
   );
+
+  useEffect(() => {
+    saveToStorage(blocks);
+  }, [blocks]);
 
   function addBlock(type: BlockType) {
     setBlocks((prev) => {
@@ -95,6 +101,10 @@ export function DashboardProvider({ children }: { children: ReactNode }) {
     });
   }
 
+  function resetDashboard() {
+    setBlocks(new Map());
+  }
+
   function moveBlock(fromPosition: GridPosition, toPosition: GridPosition) {
     setBlocks((prev) => {
       const block = prev.get(fromPosition);
@@ -109,7 +119,7 @@ export function DashboardProvider({ children }: { children: ReactNode }) {
 
   return (
     <DashboardStateContext.Provider value={{ blocks }}>
-      <DashboardDispatchContext.Provider value={{ addBlock, deleteBlock, moveBlock }}>
+      <DashboardDispatchContext.Provider value={{ addBlock, deleteBlock, moveBlock, resetDashboard }}>
         {children}
       </DashboardDispatchContext.Provider>
     </DashboardStateContext.Provider>

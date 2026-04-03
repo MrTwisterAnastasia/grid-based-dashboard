@@ -69,7 +69,7 @@
 
   /* --- Sizing --- */
   --icon-s-size: 32px;
-  --icon-md-size:  48px;
+  --icon-md-size:  40px;
   --cell-size:     clamp(200px, 25vw, 400px);
 
   /* --- Layout --- */

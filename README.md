@@ -1,9 +1,12 @@
 # Grid-Based Dashboard
 
+**[Live Demo](https://grid-based-dashboard-lemon.vercel.app/)**
+
 A React + TypeScript drag-and-drop dashboard builder. Users can add, reposition, and delete blocks on a responsive 3-column grid canvas.
 
 ## Features
 
+- **🔄 Local Storage Persistence** _(optional)_ — Dashboard state persists across page refreshes. Click the reset button in the header to clear all blocks and start fresh.
 - **3 block types** — Line Chart, Bar Chart, Text Block
 - **Drag and drop** — move blocks to any empty cell; occupied cells reject drops
 - **Dynamic grid** — rows expand automatically as blocks are added
