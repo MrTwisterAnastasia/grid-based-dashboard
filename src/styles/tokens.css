@@ -23,9 +23,10 @@
   --color-brand-tint: #F1F2FF;
 
   /* --- Colors: Badge labels --- */
-  --color-badge-activity: var(--color-brand);
-  --color-badge-pulse:    #8C4A00;
-  --color-badge-context:  var(--color-text-secondary);
+  --color-badge-line-chart: var(--color-brand);
+  --color-badge-bar-chart:  #8C4A00;
+  --color-badge-bar-chart-bg: #FFF4E6;
+  --color-badge-text:       var(--color-text-secondary);
 
   /* --- Colors: Chart --- */
   --color-chart-blue:    #789DFF;
@@ -79,6 +80,10 @@
   --radius-md: 8px;
   --radius-lg: 12px;
   --radius-xl: 16px;
+
+  /* --- Sizing --- */
+  --icon-btn-size: 32px;
+  --card-size:     300px;
 
   /* --- Layout --- */
   --grid-cols:      3;

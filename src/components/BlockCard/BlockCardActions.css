@@ -1,0 +1,24 @@
+.block-card-actions {
+  position: absolute;
+  top: var(--space-4);
+  right: var(--space-4);
+  z-index: 2;
+  display: flex;
+  gap: var(--space-1);
+}
+
+.block-card-actions__btn {
+  display: none;
+}
+
+.block-card:hover .block-card-actions__btn {
+  display: flex;
+}
+
+.block-card-actions__btn--delete {
+  color: var(--color-error);
+
+  &:hover {
+    border-color: var(--color-border-error);
+  }
+}
