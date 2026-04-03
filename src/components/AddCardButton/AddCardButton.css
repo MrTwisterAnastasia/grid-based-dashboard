@@ -2,6 +2,11 @@
   position: relative;
 }
 
+.add-card .block-type-menu {
+  right: 0;
+  top: calc(100% + var(--space-s));
+}
+
 .add-card__trigger {
   display: inline-flex;
   align-items: center;
@@ -21,37 +26,4 @@
 
 .add-card__trigger:hover {
   opacity: 0.9;
-}
-
-.add-card__menu {
-  position: absolute;
-  right: 0;
-  top: calc(100% + var(--space-s));
-  min-width: 200px;
-  background: var(--color-bg-card);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-md);
-  box-shadow: var(--shadow-card);
-  list-style: none;
-  z-index: 10;
-  overflow: hidden;
-}
-
-.add-card__option {
-  display: block;
-  width: 100%;
-  padding: var(--space-m) var(--space-l);
-  border: none;
-  background: none;
-  font-family: var(--font-family-body);
-  font-size: var(--text-sm);
-  font-weight: var(--font-weight-medium);
-  color: var(--color-text-primary);
-  text-align: left;
-  cursor: pointer;
-  transition: background var(--transition-fast);
-}
-
-.add-card__option:hover {
-  background: var(--color-bg-page);
 }

@@ -10,6 +10,7 @@
 .grid-cell--empty {
   background: var(--color-bg-empty);
   border: 1px dashed var(--color-border-empty);
+  overflow: visible;
 }
 
 .grid-cell--drop-allowed {
@@ -23,6 +24,12 @@
 
 .grid-cell--dragging {
   opacity: 0.4;
+}
+
+/* ─── Empty cell add action ────────────────────────────────────────────── */
+.grid-cell__add-action {
+  position: absolute;
+  inset: 0;
 }
 
 /* ─── Drop feedback indicators ─────────────────────────────────────────── */

@@ -6,7 +6,9 @@ A React + TypeScript drag-and-drop dashboard builder. Users can add, reposition,
 
 ## Features
 
-- **🔄 Local Storage Persistence** _(optional)_ — Dashboard state persists across page refreshes. Click the reset button in the header to clear all blocks and start fresh.
+- **⭐ Quick-add buttons in empty cells** _(optional)_ — Click the "+" icon in any empty grid cell to instantly add a block at that specific position, without using the header toolbar.
+- **⭐ Local Storage Persistence** _(optional)_ — Dashboard state persists across page refreshes. Click the reset button in the header to clear all blocks and start fresh.
+
 - **3 block types** — Line Chart, Bar Chart, Text Block
 - **Drag and drop** — move blocks to any empty cell; occupied cells reject drops
 - **Dynamic grid** — rows expand automatically as blocks are added

@@ -1,6 +1,8 @@
 import { useDroppable, useDraggable } from "@dnd-kit/core";
-import { Block, CellState } from "../../types";
+import { Block, BlockType, CellState } from "../../types";
+import { useDashboardDispatch } from "../../context/DashboardContext";
 import { BlockCard } from "../BlockCard/BlockCard";
+import { AddCardIconButton } from "../AddCardIconButton/AddCardIconButton";
 import { CheckIcon } from "../icons/CheckIcon";
 import { BanIcon } from "../icons/BanIcon";
 import "./GridCell.css";
@@ -33,7 +35,7 @@ export function GridCell({ position, block, cellState }: GridCellProps) {
       className={`grid-cell grid-cell--${cellState}`}
       {...(block ? { ...listeners, ...attributes } : {})}
     >
-      <CellContent state={cellState} block={block} />
+      <CellContent state={cellState} block={block} position={position} />
     </div>
   );
 }
@@ -41,10 +43,14 @@ export function GridCell({ position, block, cellState }: GridCellProps) {
 function CellContent({
   state,
   block,
+  position,
 }: {
   state: CellState;
   block: Block | undefined;
+  position: number;
 }) {
+  const { addBlock } = useDashboardDispatch();
+
   switch (state) {
     case "drop-allowed":
       return (
@@ -65,6 +71,10 @@ function CellContent({
     case "dragging":
       return block && <BlockCard block={block} />;
     case "empty":
-      return null;
+      return (
+        <div className="grid-cell__add-action flex-center">
+          <AddCardIconButton onAdd={(type: BlockType) => addBlock(type, position)} />
+        </div>
+      );
   }
 }

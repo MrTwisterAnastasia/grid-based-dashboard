@@ -1,5 +1,18 @@
-import { createContext, useContext, useState, useEffect, ReactNode } from "react";
-import { Block, BlockType, BlocksMap, GridPosition, BLOCK_TYPE, DEFAULT_TITLES } from "../types";
+import {
+  createContext,
+  useContext,
+  useState,
+  useEffect,
+  ReactNode,
+} from "react";
+import {
+  Block,
+  BlockType,
+  BlocksMap,
+  GridPosition,
+  BLOCK_TYPE,
+  DEFAULT_TITLES,
+} from "../types";
 import {
   generateLineChartData,
   generateBarChartData,
@@ -16,7 +29,7 @@ const DashboardStateContext = createContext<DashboardState | null>(null);
 
 // ─── Dispatch context (stabilised by React Compiler) ──────────────────────
 interface DashboardDispatch {
-  addBlock: (type: BlockType) => void;
+  addBlock: (type: BlockType, position?: GridPosition) => void;
   deleteBlock: (id: string) => void;
   moveBlock: (fromPosition: GridPosition, toPosition: GridPosition) => void;
   resetDashboard: () => void;
@@ -44,9 +57,7 @@ export function useDashboard(): DashboardState & DashboardDispatch {
   return { ...useDashboardState(), ...useDashboardDispatch() };
 }
 
-function findFirstAvailablePosition(
-  blocks: BlocksMap,
-): GridPosition {
+function findFirstAvailablePosition(blocks: BlocksMap): GridPosition {
   let pos = 0;
   while (blocks.has(pos)) pos++;
   return pos;
@@ -75,12 +86,18 @@ export function DashboardProvider({ children }: { children: ReactNode }) {
     saveToStorage(blocks);
   }, [blocks]);
 
-  function addBlock(type: BlockType) {
+  function addBlock(type: BlockType, position?: GridPosition) {
     setBlocks((prev) => {
-      const position = findFirstAvailablePosition(prev);
-      const block = createBlock(type, position);
+      const target = position ?? findFirstAvailablePosition(prev);
+
+      if (prev.has(target)) {
+        return prev;
+      }
+
+      const block = createBlock(type, target);
       const nextBlocks = new Map(prev);
-      nextBlocks.set(position, block);
+
+      nextBlocks.set(target, block);
       return nextBlocks;
     });
   }
@@ -119,7 +136,9 @@ export function DashboardProvider({ children }: { children: ReactNode }) {
 
   return (
     <DashboardStateContext.Provider value={{ blocks }}>
-      <DashboardDispatchContext.Provider value={{ addBlock, deleteBlock, moveBlock, resetDashboard }}>
+      <DashboardDispatchContext.Provider
+        value={{ addBlock, deleteBlock, moveBlock, resetDashboard }}
+      >
         {children}
       </DashboardDispatchContext.Provider>
     </DashboardStateContext.Provider>
