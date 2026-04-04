@@ -33,6 +33,12 @@
   inset: 0;
 }
 
+/* Hide add button when showing drop feedback */
+.grid-cell[data-feedback="drop-allowed"] .grid-cell__add-action,
+.grid-cell[data-feedback="drop-error"] .grid-cell__add-action {
+  display: none;
+}
+
 /* ─── Drop feedback indicators ─────────────────────────────────────────── */
 .grid-cell__indicator {
   position: absolute;

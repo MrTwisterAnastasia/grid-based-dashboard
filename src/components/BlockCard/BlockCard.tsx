@@ -1,6 +1,5 @@
 import { Suspense } from "react";
 import { Block } from "../../types";
-import { useDashboardDispatch } from "../../context/DashboardContext";
 import { WIDGET_REGISTRY } from "../widgets/widgetRegistry";
 import { BlockCardActions } from "./BlockCardActions";
 import "./BlockCard.css";
@@ -11,18 +10,12 @@ interface BlockCardProps {
 }
 
 export function BlockCard({ block, showActions = true }: BlockCardProps) {
-  const { deleteBlock } = useDashboardDispatch();
   const widget = WIDGET_REGISTRY[block.type];
   const WidgetComponent = widget.component;
 
   return (
     <article className="block-card">
-      {showActions && (
-        <BlockCardActions
-          blockTitle={block.title}
-          onDelete={() => deleteBlock(block.id)}
-        />
-      )}
+      {showActions && <BlockCardActions blockId={block.id} />}
       <header className="block-card__header">
         <span
           className="block-card__badge"

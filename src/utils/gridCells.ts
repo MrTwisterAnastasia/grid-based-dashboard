@@ -10,6 +10,10 @@ export function findFirstEmptyCell(cells: GridCells): GridPosition | null {
   return index !== -1 ? index : null;
 }
 
+export function isCellOccupied(cells: GridCells, position: GridPosition): boolean {
+  return cells[position] !== null;
+}
+
 export function getDropFeedback(
   position: number,
   isOccupied: boolean,

@@ -7,13 +7,7 @@ import {
   Line,
 } from "recharts";
 import { Block, BLOCK_TYPE } from "../../types";
-
-const CHART_MARGIN = { top: 0, right: 0, bottom: 0, left: -20 };
-const AXIS_TICK = {
-  fontSize: "var(--text-xs)",
-  fill: "var(--color-text-muted)",
-};
-const TOOLTIP_STYLE = { fontSize: "var(--text-sm)" };
+import { CHART_MARGIN, AXIS_TICK, TOOLTIP_STYLE } from "../../config/widgets";
 
 export function LineChartWidget({ block }: { block: Block }) {
   if (block.type !== BLOCK_TYPE.LineChart) {

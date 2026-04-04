@@ -73,7 +73,6 @@
   --cell-size:     clamp(200px, 25vw, 400px);
 
   /* --- Layout --- */
-  --grid-cols:      1;
   --grid-gap:       var(--space-l);
   --page-padding-inline: var(--space-l);
   --page-padding-bottom: 40px;
@@ -83,7 +82,6 @@
 
 @media (min-width: 768px) {
   :root {
-    --grid-cols: 3;
     --grid-gap: var(--space-xl);
     --page-padding-inline: 32px;
   }

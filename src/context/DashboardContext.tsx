@@ -8,7 +8,11 @@ import {
 import { BlockType, GridCells, GridPosition } from "../types";
 import { GRID_COLS, DEFAULT_ROWS } from "../config/grid";
 import { createBlock } from "../utils/blockFactory";
-import { createEmptyGrid, findFirstEmptyCell } from "../utils/gridCells";
+import {
+  createEmptyGrid,
+  findFirstEmptyCell,
+  isCellOccupied,
+} from "../utils/gridCells";
 import { saveCells, loadCells } from "../utils/storage";
 
 // ─── State context (changes when cells change) ─────────────────────────────
@@ -60,13 +64,20 @@ export function DashboardProvider({ children }: { children: ReactNode }) {
 
   function addBlock(type: BlockType, position?: GridPosition) {
     setCells((currentCells) => {
-      const target = position ?? findFirstEmptyCell(currentCells);
-      if (target === null || currentCells[target] !== null) {
+      let cellPosition = position ?? findFirstEmptyCell(currentCells);
+
+      if (cellPosition !== null && isCellOccupied(currentCells, cellPosition)) {
         return currentCells;
       }
 
-      const updatedCells = [...currentCells];
-      updatedCells[target] = createBlock(type);
+      let updatedCells = [...currentCells];
+
+      if (cellPosition === null) {
+        updatedCells = [...updatedCells, ...Array(GRID_COLS).fill(null)];
+        cellPosition = currentCells.length;
+      }
+
+      updatedCells[cellPosition] = createBlock(type);
       return updatedCells;
     });
   }
@@ -87,7 +98,7 @@ export function DashboardProvider({ children }: { children: ReactNode }) {
   function moveBlock(fromPosition: GridPosition, toPosition: GridPosition) {
     setCells((currentCells) => {
       const block = currentCells[fromPosition];
-      if (!block || currentCells[toPosition] !== null) {
+      if (!block || isCellOccupied(currentCells, toPosition)) {
         return currentCells;
       }
 
