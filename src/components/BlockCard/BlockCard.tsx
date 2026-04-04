@@ -7,17 +7,17 @@ import "./BlockCard.css";
 
 interface BlockCardProps {
   block: Block;
-  isDragOverlay?: boolean;
+  showActions?: boolean;
 }
 
-export function BlockCard({ block, isDragOverlay }: BlockCardProps) {
+export function BlockCard({ block, showActions = true }: BlockCardProps) {
   const { deleteBlock } = useDashboardDispatch();
   const widget = WIDGET_REGISTRY[block.type];
   const WidgetComponent = widget.component;
 
   return (
     <article className="block-card">
-      {!isDragOverlay && (
+      {showActions && (
         <BlockCardActions
           blockTitle={block.title}
           onDelete={() => deleteBlock(block.id)}

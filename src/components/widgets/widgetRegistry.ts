@@ -1,10 +1,6 @@
 import { lazy } from "react";
-import {
-  BlockType,
-  WidgetRegistryEntry,
-  BLOCK_TYPE,
-  DEFAULT_TITLES,
-} from "../../types";
+import { BlockType, WidgetRegistryEntry, BLOCK_TYPE } from "../../types";
+import { DEFAULT_TITLES } from "../../config/blocks";
 import { TextWidget } from "./TextWidget";
 
 const LineChartWidget = lazy(() =>

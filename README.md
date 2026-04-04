@@ -7,6 +7,7 @@ A React + TypeScript drag-and-drop dashboard builder. Users can add, reposition,
 ## Features
 
 - **⭐ Quick-add buttons in empty cells** _(optional)_ — Click the "+" icon in any empty grid cell to instantly add a block at that specific position, without using the header toolbar.
+- **⭐ Add Row Button** _(optional)_ — Click the "Add row" button below the grid to manually append a new empty row, giving you more space to arrange blocks.
 - **⭐ Local Storage Persistence** _(optional)_ — Dashboard state persists across page refreshes. Click the reset button in the header to clear all blocks and start fresh.
 
 - **3 block types** — Line Chart, Bar Chart, Text Block
@@ -82,6 +83,7 @@ npm run lint
 src/
 ├── components/
 │   ├── AddCardButton/      # Toolbar button that opens block-type picker
+│   ├── AddRowButton/       # Button below grid to manually add a new row
 │   ├── BlockCard/          # Card wrapper rendered in each occupied cell
 │   │   └── BlockCardActions.tsx  # Delete button overlay
 │   ├── DashboardLayout/    # Page shell (header + canvas)

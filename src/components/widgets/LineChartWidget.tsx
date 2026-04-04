@@ -16,7 +16,9 @@ const AXIS_TICK = {
 const TOOLTIP_STYLE = { fontSize: "var(--text-sm)" };
 
 export function LineChartWidget({ block }: { block: Block }) {
-  if (block.type !== BLOCK_TYPE.LineChart) return null;
+  if (block.type !== BLOCK_TYPE.LineChart) {
+    return null;
+  }
 
   return (
     <ResponsiveContainer width="100%" height="100%">

@@ -7,22 +7,23 @@
 }
 
 /* ─── Cell states ──────────────────────────────────────────────────────── */
-.grid-cell--empty {
+.grid-cell[data-state="empty"] {
   background: var(--color-bg-empty);
   border: 1px dashed var(--color-border-empty);
   overflow: visible;
 }
 
-.grid-cell--drop-allowed {
+/* ─── Drop feedback ───────────────────────────────────────────────────── */
+.grid-cell[data-feedback="drop-allowed"] {
   background: var(--color-drop-allow-bg);
   border: 1px solid var(--color-drop-allow-border);
 }
 
-.grid-cell--drop-error {
+.grid-cell[data-feedback="drop-error"] {
   border: 2px solid var(--color-drop-error);
 }
 
-.grid-cell--dragging {
+.grid-cell[data-feedback="dragging"] {
   opacity: 0.4;
 }
 

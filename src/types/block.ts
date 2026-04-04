@@ -14,15 +14,9 @@ export interface DataPoint {
   readonly value: number;
 }
 
-// ─── Position Encoding ───────────────────────────────────────────────────────
-export type GridPosition = number;
-export type BlocksMap = Map<GridPosition, Block>;
-export const GRID_COLS = 3;
-
 // ─── Block (Discriminated Union) ─────────────────────────────────────────────
 interface BaseBlock {
   readonly id: string;
-  readonly position: GridPosition;
   title: string;
 }
 

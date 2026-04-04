@@ -1,16 +1,16 @@
 import { DndContext, DragOverlay } from "@dnd-kit/core";
 import { useDashboard } from "../../context/DashboardContext";
 import { useDragState } from "../../hooks/useDragState";
-import { getCellCount, getCellState } from "../../util/gridCells";
+import { getDropFeedback } from "../../utils/gridCells";
 import { GridCell } from "../GridCell/GridCell";
 import { BlockCard } from "../BlockCard/BlockCard";
 import "./GridCanvas.css";
 
 export function GridCanvas() {
-  const { blocks, moveBlock } = useDashboard();
+  const { cells, moveBlock, addBlock } = useDashboard();
   const {
-    draggedPositionId,
-    hoveredPositionId,
+    draggedPosition,
+    hoveredPosition,
     sensors,
     handleDragStart,
     handleDragOver,
@@ -18,9 +18,8 @@ export function GridCanvas() {
     handleDragCancel,
   } = useDragState(moveBlock);
 
-  const cellsToRender = getCellCount(blocks);
-  const activeBlock =
-    draggedPositionId !== null ? blocks.get(draggedPositionId) : null;
+  const draggedBlock =
+    draggedPosition !== null ? cells[draggedPosition] : null;
 
   return (
     <DndContext
@@ -31,22 +30,20 @@ export function GridCanvas() {
       onDragCancel={handleDragCancel}
     >
       <div className="grid-canvas">
-        {Array.from({ length: cellsToRender }, (_, i) => {
-          const block = blocks.get(i);
-          return (
-            <GridCell
-              key={i}
-              position={i}
-              block={block}
-              cellState={getCellState(block, i, draggedPositionId, hoveredPositionId)}
-            />
-          );
-        })}
+        {cells.map((block, i) => (
+          <GridCell
+            key={i}
+            position={i}
+            block={block}
+            dropFeedback={getDropFeedback(i, block !== null, draggedPosition, hoveredPosition)}
+            onAddBlock={addBlock}
+          />
+        ))}
       </div>
       <DragOverlay dropAnimation={null}>
-        {activeBlock ? (
+        {draggedBlock ? (
           <div className="grid-cell grid-cell--overlay">
-            <BlockCard block={activeBlock} isDragOverlay />
+            <BlockCard block={draggedBlock} showActions={false} />
           </div>
         ) : null}
       </DragOverlay>

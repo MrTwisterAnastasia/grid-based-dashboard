@@ -1,7 +1,6 @@
-import { useDroppable, useDraggable } from "@dnd-kit/core";
-import { Block, BlockType, CellState } from "../../types";
-import { useDashboardDispatch } from "../../context/DashboardContext";
-import { BlockCard } from "../BlockCard/BlockCard";
+import { useDroppable } from "@dnd-kit/core";
+import { Block, BlockType, DropFeedback } from "../../types";
+import { DraggableBlockCard } from "../BlockCard/DraggableBlockCard";
 import { AddCardIconButton } from "../AddCardIconButton/AddCardIconButton";
 import { CheckIcon } from "../icons/CheckIcon";
 import { BanIcon } from "../icons/BanIcon";
@@ -9,72 +8,65 @@ import "./GridCell.css";
 
 interface GridCellProps {
   position: number;
-  block: Block | undefined;
-  cellState: CellState;
+  block: Block | null;
+  dropFeedback: DropFeedback;
+  onAddBlock: (type: BlockType, position: number) => void;
 }
 
-export function GridCell({ position, block, cellState }: GridCellProps) {
-  const { setNodeRef: setDropRef } = useDroppable({ id: position });
-  const {
-    attributes,
-    listeners,
-    setNodeRef: setDragRef,
-  } = useDraggable({
-    id: position,
-    disabled: !block,
-  });
-
-  const setRef = (node: HTMLElement | null) => {
-    setDropRef(node);
-    setDragRef(node);
-  };
+export function GridCell({ position, block, dropFeedback, onAddBlock }: GridCellProps) {
+  const { setNodeRef } = useDroppable({ id: position });
 
   return (
     <div
-      ref={setRef}
-      className={`grid-cell grid-cell--${cellState}`}
-      {...(block ? { ...listeners, ...attributes } : {})}
+      ref={setNodeRef}
+      className="grid-cell"
+      data-state={block ? "filled" : "empty"}
+      data-feedback={dropFeedback}
     >
-      <CellContent state={cellState} block={block} position={position} />
+      {block ? (
+        <DraggableBlockCard block={block} position={position} />
+      ) : (
+        <EmptyCell onAdd={(type) => onAddBlock(type, position)} />
+      )}
+      {renderDragFeedbackIndicator(dropFeedback)}
     </div>
   );
 }
 
-function CellContent({
-  state,
-  block,
-  position,
-}: {
-  state: CellState;
-  block: Block | undefined;
-  position: number;
-}) {
-  const { addBlock } = useDashboardDispatch();
-
-  switch (state) {
+function renderDragFeedbackIndicator(feedback: DropFeedback) {
+  switch (feedback) {
     case "drop-allowed":
-      return (
-        <div className="grid-cell__indicator flex-center">
-          <CheckIcon />
-        </div>
-      );
+      return <DropAllowedIndicator />;
     case "drop-error":
-      return (
-        <div className="grid-cell__indicator grid-cell__indicator--error flex-center">
-          <div className="grid-cell__error-icon flex-center">
-            <BanIcon />
-          </div>
-          <span className="grid-cell__error-text">Occupied Cell</span>
-        </div>
-      );
-    case "occupied":
-    case "dragging":
-      return block && <BlockCard block={block} />;
-    case "empty":
-      return (
-        <div className="grid-cell__add-action flex-center">
-          <AddCardIconButton onAdd={(type: BlockType) => addBlock(type, position)} />
-        </div>
-      );
+      return <DropErrorIndicator />;
+    default:
+      return null;
   }
+}
+
+function EmptyCell({ onAdd }: { onAdd: (type: BlockType) => void }) {
+  return (
+    <div className="grid-cell__add-action flex-center">
+      <AddCardIconButton onAdd={onAdd} />
+    </div>
+  );
+}
+
+function DropAllowedIndicator() {
+  return (
+    <div className="grid-cell__indicator flex-center">
+      <CheckIcon />
+    </div>
+  );
+}
+
+function DropErrorIndicator() {
+  return (
+    <div className="grid-cell__indicator grid-cell__indicator--error flex-center">
+      <div className="grid-cell__error-icon flex-center">
+        <BanIcon />
+      </div>
+      <span className="grid-cell__error-text">Occupied Cell</span>
+    </div>
+  );
 }

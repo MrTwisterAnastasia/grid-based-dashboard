@@ -10,16 +10,16 @@ interface DragHandlers {
 }
 
 interface DragState extends DragHandlers {
-  draggedPositionId: number | null;
-  hoveredPositionId: number | null;
+  draggedPosition: number | null;
+  hoveredPosition: number | null;
   sensors: ReturnType<typeof useSensors>;
 }
 
 export function useDragState(
   moveBlock: (from: GridPosition, to: GridPosition) => void,
 ): DragState {
-  const [draggedPositionId, setDraggedPosition] = useState<number | null>(null);
-  const [hoveredPositionId, setHoveredPosition] = useState<number | null>(null);
+  const [draggedPosition, setDragged] = useState<number | null>(null);
+  const [hoveredPosition, setHovered] = useState<number | null>(null);
 
   const sensors = useSensors(
     useSensor(MouseSensor, { activationConstraint: { distance: 8 } }),
@@ -28,11 +28,11 @@ export function useDragState(
   );
 
   function handleDragStart(event: DragStartEvent) {
-    setDraggedPosition(Number(event.active.id));
+    setDragged(Number(event.active.id));
   }
 
   function handleDragOver(event: DragOverEvent) {
-    setHoveredPosition(event.over ? Number(event.over.id) : null);
+    setHovered(event.over ? Number(event.over.id) : null);
   }
 
   function handleDragEnd(event: DragEndEvent) {
@@ -42,14 +42,14 @@ export function useDragState(
       moveBlock(Number(active.id), Number(over.id));
     }
 
-    setDraggedPosition(null);
-    setHoveredPosition(null);
+    setDragged(null);
+    setHovered(null);
   }
 
   function handleDragCancel() {
-    setDraggedPosition(null);
-    setHoveredPosition(null);
+    setDragged(null);
+    setHovered(null);
   }
 
-  return { draggedPositionId, hoveredPositionId, sensors, handleDragStart, handleDragOver, handleDragEnd, handleDragCancel };
+  return { draggedPosition, hoveredPosition, sensors, handleDragStart, handleDragOver, handleDragEnd, handleDragCancel };
 }

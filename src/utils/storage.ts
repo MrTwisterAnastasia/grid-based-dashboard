@@ -1,71 +1,29 @@
-import {
-  Block,
-  BlockType,
-  BlocksMap,
-  GridPosition,
-  ALL_BLOCK_TYPES,
-} from "../types";
+import { GridCells, ALL_BLOCK_TYPES } from "../types";
 
-const STORAGE_VERSION = "v1";
-const STORAGE_KEY = `grid-dash-blocks:${STORAGE_VERSION}`;
+const STORAGE_KEY = "grid-dash-cells:v2";
+const VALID_TYPES = new Set<string>(ALL_BLOCK_TYPES);
 
-function isRecord(value: unknown): value is Record<string, unknown> {
-  return typeof value === "object" && value !== null;
-}
-
-function isBlockType(value: unknown): value is BlockType {
-  return (ALL_BLOCK_TYPES as unknown[]).includes(value);
-}
-
-function isValidBlock(value: unknown): value is Block {
-  if (!isRecord(value)) return false;
-
-  const { id, position, title, type } = value;
-
-  return (
-    typeof id === "string" &&
-    typeof position === "number" &&
-    typeof title === "string" &&
-    isBlockType(type)
-  );
-}
-
-export function saveToStorage(blocks: BlocksMap): void {
+export function saveCells(cells: GridCells): void {
   try {
-    if (blocks.size === 0) {
-      localStorage.removeItem(STORAGE_KEY);
-      return;
-    }
-    const entries = [...blocks.entries()];
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(entries));
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(cells));
   } catch {
-    console.error(
-      "Something went wrong with the storage. Requires additional checks.",
-    );
+    console.error("Failed to save cells to storage.");
   }
 }
 
-function isValidEntry(entry: unknown): entry is [GridPosition, Block] {
-  if (!Array.isArray(entry)) {
-    return false;
-  }
-
-  const [gridPosition, block] = entry;
-  return typeof gridPosition === "number" && isValidBlock(block);
-}
-
-export function loadFromStorage(): BlocksMap | null {
+export function loadCells(): GridCells | null {
   try {
-    const serialized = localStorage.getItem(STORAGE_KEY);
-    if (!serialized) return null;
+    const storedCells: unknown = JSON.parse(localStorage.getItem(STORAGE_KEY) ?? "");
 
-    const parsed: unknown = JSON.parse(serialized);
-    if (!Array.isArray(parsed)) return null;
+    if (!Array.isArray(storedCells) || storedCells.length === 0) {
+      return null;
+    }
 
-    const validEntries = parsed.filter(isValidEntry);
-    if (!validEntries.length) return null;
+    const isValid = storedCells.every(
+      (cell) => cell === null || VALID_TYPES.has(cell?.type),
+    );
 
-    return new Map(validEntries);
+    return isValid ? (storedCells as GridCells) : null;
   } catch {
     return null;
   }

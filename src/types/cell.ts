@@ -1,1 +1,1 @@
-export type CellState = "empty" | "occupied" | "dragging" | "drop-allowed" | "drop-error";
+export type DropFeedback = "none" | "dragging" | "drop-allowed" | "drop-error";

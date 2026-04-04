@@ -17,7 +17,9 @@ const TOOLTIP_STYLE = { fontSize: "var(--text-sm)" };
 const BAR_RADIUS: [number, number, number, number] = [2, 2, 0, 0];
 
 export function BarChartWidget({ block }: { block: Block }) {
-  if (block.type !== BLOCK_TYPE.BarChart) return null;
+  if (block.type !== BLOCK_TYPE.BarChart) {
+    return null;
+  }
 
   return (
     <ResponsiveContainer width="100%" height="100%">
